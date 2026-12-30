@@ -105,7 +105,7 @@ button:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
 #card td:first-child,#card th:first-child{text-align:left}
 .vs{display:flex;justify-content:space-between;font-size:18px;font-weight:600;padding:8px 0;border-bottom:1px solid var(--line)}
 </style>
-<div id="ui"><div id="card"><h1>Maidan Cricket</h1><p>Getting the ground ready…</p></div></div>
+<div id="ui"><div id="card"><h1>Maidan Cricket</h1><p>Getting the ground ready…</p><p class="fine"><a href="/toxic-falcons/" style="color:#0d3a2a;font-weight:600;display:inline-block;padding:10px 0">Also play Toxic Falcons, our free jetpack shooter game</a></p></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -431,7 +431,7 @@ function menu(){M=null;G={ph:'menu',t:0};$('hud').hidden=true;ball.visible=bsh.v
  <div class="lab">Your team</div><div class="seg tm" style="--n:4">${T.map((t,i)=>`<button style="--c:${t.c}" data-a="team:${i}" aria-label="${t.name}" aria-pressed="${i==S.team}">${t.id}</button>`).join('')}</div>
  <div class="lab">Overs</div>${opts('overs',[1,2,5],S.overs)}<div class="lab">Difficulty</div>${opts('diff',Object.keys(DIFF),S.diff)}<div class="lab">Match time</div>${opts('time',['Day','Evening','Night'],S.time)}
  <div class="acts">${S.M?'<button class="go" data-a="res">Resume match</button>':''}<button class="${S.M?'':'go'}" data-a="quick">Quick match</button><button data-a="cup">${S.cup?['Cup quarter-final','Cup semi-final','Cup final'][S.cup.r]:'Knockout cup'}</button><button data-a="how">How to play</button></div>
- <p class="fine">${S.played?`Won ${S.won} of ${S.played}. `:''}Player names are invented.</p>`,
+ <p class="fine">${S.played?`Won ${S.won} of ${S.played}. `:''}Player names are invented.<br><a href="/toxic-falcons/" style="color:#0d3a2a;font-weight:600;display:inline-block;padding:10px 0">Also play Toxic Falcons, our free jetpack shooter game</a></p>`,
  {team:v=>{if(+v!==S.team)S.cup=null;set('team',Number)(v)},overs:set('overs',Number),diff:set('diff'),time:set('time'),quick:()=>toss(pick(T.map((_,i)=>i).filter(i=>i!==S.team)),false),
   cup:()=>{if(!S.cup){const o=T.map((_,i)=>i).filter(i=>i!==S.team).sort(()=>R()-.5);S.cup={r:0,o:o.slice(0,3)};save()}cup()},how:()=>how(menu),res:()=>{M=S.M;const n=I();if(n.w>=10||n.b>=M.ov*6||(M.i&&n.r>=M.tg))endInnings();else{setTime();ready()}}})}
 function how(back){card(`<h2>How to play</h2><p><b>Batting.</b> Swipe in the direction you want to hit, as the ball reaches the batter. Up is straight, right is the off side, left is the leg side. Turn on Loft to go over the fielders. A tap defends.</p><p><b>Running.</b> Press Run after a hit, and again for the next run. You are run out if the throw beats you.</p><p><b>Bowling.</b> Drag the target, choose a delivery and a field, start the run-up, then tap when the line reaches the yellow mark.</p><p><b>Keyboard.</b> Arrow keys with Space to hit or bowl, L for loft, R to run.</p><div class="acts"><button class="go" data-a="ok">Got it</button></div>`,{ok:back})}
